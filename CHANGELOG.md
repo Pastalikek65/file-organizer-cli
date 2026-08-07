@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1](https://github.com/Pastalikek65/file-organizer-cli/compare/file-organizer-cli-v1.1.0...file-organizer-cli-v1.1.1) (2026-08-07)
+
+
+### Chores
+
+* exclude auto-generated CHANGELOG from prettier ([dd6b959](https://github.com/Pastalikek65/file-organizer-cli/commit/dd6b9596d01a35aba7de884d0b4707007d3cc1cb))
+
 ## [1.1.0](https://github.com/Pastalikek65/file-organizer-cli/compare/file-organizer-cli-v1.0.0...file-organizer-cli-v1.1.0) (2026-08-07)
 
 
