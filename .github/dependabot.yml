@@ -5,44 +5,44 @@ version: 2
 
 updates:
   # Keep npm dependencies fresh
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "07:00"
-      timezone: "Europe/Istanbul"
-    versioning-strategy: "auto"
+      interval: 'weekly'
+      day: 'monday'
+      time: '07:00'
+      timezone: 'Europe/Istanbul'
+    versioning-strategy: 'auto'
     open-pull-requests-limit: 10
     labels:
-      - "dependencies"
-      - "npm"
+      - 'dependencies'
+      - 'npm'
     groups:
       production:
-        dependency-type: "production"
+        dependency-type: 'production'
       development:
-        dependency-type: "development"
+        dependency-type: 'development'
     commit-message:
-      prefix: "chore(deps)"
-      prefix-development: "chore(deps-dev)"
-      include: "scope"
+      prefix: 'chore(deps)'
+      prefix-development: 'chore(deps-dev)'
+      include: 'scope'
 
   # Keep GitHub Actions up to date (uses release tags, not commit SHAs)
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: "monthly"
-      day: "01"
-      time: "10:00"
-      timezone: "Europe/Istanbul"
+      interval: 'monthly'
+      day: '01'
+      time: '10:00'
+      timezone: 'Europe/Istanbul'
     open-pull-requests-limit: 5
     labels:
-      - "dependencies"
-      - "ci"
+      - 'dependencies'
+      - 'ci'
     commit-message:
-      prefix: "ci"
-      include: "scope"
+      prefix: 'ci'
+      include: 'scope'
     groups:
       actions:
         patterns:
-          - "*"
+          - '*'

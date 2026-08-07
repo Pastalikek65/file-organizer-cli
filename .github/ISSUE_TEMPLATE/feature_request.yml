@@ -1,7 +1,7 @@
 name: ✨ Feature request
 description: Suggest an idea for file-organizer-cli
-title: "feat: "
-labels: ["enhancement", "triage"]
+title: 'feat: '
+labels: ['enhancement', 'triage']
 body:
   - type: textarea
     id: problem

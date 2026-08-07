@@ -146,28 +146,28 @@ file-organizer ~/Downloads --json report.json
 Presented here abbreviated; see `src/core/config.ts` for the full list of
 60+ mappings.
 
-| Extension                                | Folder            |
-| ---------------------------------------- | ----------------- |
-| `pdf doc docx odt txt rtf md`            | `Documents`       |
-| `xls xlsx ods csv`                        | `Spreadsheets`    |
-| `jpg jpeg png gif svg webp psd ai heic` | `Images`          |
-| `mp4 mkv avi mov webm m4v`                | `Videos`          |
-| `mp3 wav flac ogg m4a aac opus`           | `Audio`           |
-| `zip rar 7z tar gz bz2 iso`               | `Archives`        |
-| `js ts tsx py rb java c cpp go rs sh json`| `Code`            |
-| `exe msi deb rpm apk appimage bin`        | `Executables`     |
-| `ttf otf woff woff2 eot`                  | `Fonts`           |
-| _everything else_                         | `Other`           |
+| Extension                                  | Folder         |
+| ------------------------------------------ | -------------- |
+| `pdf doc docx odt txt rtf md`              | `Documents`    |
+| `xls xlsx ods csv`                         | `Spreadsheets` |
+| `jpg jpeg png gif svg webp psd ai heic`    | `Images`       |
+| `mp4 mkv avi mov webm m4v`                 | `Videos`       |
+| `mp3 wav flac ogg m4a aac opus`            | `Audio`        |
+| `zip rar 7z tar gz bz2 iso`                | `Archives`     |
+| `js ts tsx py rb java c cpp go rs sh json` | `Code`         |
+| `exe msi deb rpm apk appimage bin`         | `Executables`  |
+| `ttf otf woff woff2 eot`                   | `Fonts`        |
+| _everything else_                          | `Other`        |
 
 Dates use the **modification time** bucket when birth time is unavailable,
 and sizes use the thresholds below (configurable, in bytes):
 
-|  Tier             | Default range            |
-| ------------------| ------------------------- |
-| `Small`           | 0 – < 1 MB               |
-| `Medium`          | 1 MB – < 100 MB          |
-| `Large`           | 100 MB – < 1 GB          |
-| `Huge`            | ≥ 1 GB                   |
+| Tier     | Default range   |
+| -------- | --------------- |
+| `Small`  | 0 – < 1 MB      |
+| `Medium` | 1 MB – < 100 MB |
+| `Large`  | 100 MB – < 1 GB |
+| `Huge`   | ≥ 1 GB          |
 
 ### Combining dimensions
 
@@ -220,15 +220,15 @@ file-organizer ~/Pictures --config ./file-organizer.config.json
 
 `--exclude` uses a small, documented glob dialect:
 
-| Syntax | Meaning                         | Example                        |
-| ------ | ------------------------------- | ------------------------------ |
-| `*`    | any run of chars except `/`    | `*.tmp`                        |
-| `**`   | any number of directory levels | `**/node_modules/**`           |
-| `?`    | one char except `/`           | `file?.txt`                    |
-| `{a,b}`| alternation                    | `*.{png,jpg}`                  |
-| leading `/` | anchors to the scan root  | `/notes.txt` (only at root)    |
+| Syntax      | Meaning                        | Example                     |
+| ----------- | ------------------------------ | --------------------------- |
+| `*`         | any run of chars except `/`    | `*.tmp`                     |
+| `**`        | any number of directory levels | `**/node_modules/**`        |
+| `?`         | one char except `/`            | `file?.txt`                 |
+| `{a,b}`     | alternation                    | `*.{png,jpg}`               |
+| leading `/` | anchors to the scan root       | `/notes.txt` (only at root) |
 
-Patterns *without* a leading `/` match at any depth (gitignore-style).
+Patterns _without_ a leading `/` match at any depth (gitignore-style).
 
 ---
 
