@@ -1,0 +1,36 @@
+name: ✨ Feature request
+description: Suggest an idea for file-organizer-cli
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What pain point does this feature solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the feature and how users would interact with it.
+      placeholder: |
+        ```
+        file-organizer <dir> --new-flag
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or related features you have in mind?
+
+  - type: textarea
+    id: usage
+    attributes:
+      label: Example usage
+      description: Show how the feature would be used in practice.

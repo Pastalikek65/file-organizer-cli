@@ -1,0 +1,19 @@
+# Files that flow into the published npm tarball are listed in package.json's
+# "files" field. These attributes keep the repository tree predictable on other
+# platforms and prevent noisy diffs for binary artifacts.
+
+# Normalize line endings for everyone
+* text=auto
+
+# Source files always LF (project uses Prettier with endOfLine: lf)
+*.ts text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.svg text eol=lf
+
+# Binary files stay opaque
+*.bin binary
+*.iso binary
