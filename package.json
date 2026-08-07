@@ -1,6 +1,6 @@
 {
   "name": "file-organizer-cli",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Professional Node.js CLI tool that analyzes files by type, date and size, and automatically moves/copies them into categorized folders with a colored terminal summary table.",
   "type": "module",
   "bin": {
