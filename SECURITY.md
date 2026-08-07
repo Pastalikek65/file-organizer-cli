@@ -6,7 +6,7 @@ If you discover a security issue, **do not open a public issue.** Please send a
 private report to the maintainers:
 
 - GitHub Security Advisories tab:
-  https://github.com/YOUR_NAME/file-organizer-cli/security/advisories/new
+  https://github.com/Pastalikek65/file-organizer-cli/security/advisories/new
 - Or email the address listed on your GitHub profile / the repository's
   `SECURITY.md` maintainer contact.
 

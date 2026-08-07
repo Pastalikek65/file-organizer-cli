@@ -7,7 +7,7 @@ First off, thank you for considering contributing! 🙌
 Requirements: Node.js ≥ 18.17 and npm.
 
 ```bash
-git clone https://github.com/YOUR_NAME/file-organizer-cli.git
+git clone https://github.com/Pastalikek65/file-organizer-cli.git
 cd file-organizer-cli
 npm install
 npm run dev -- --help        # run the CLI against source with tsx

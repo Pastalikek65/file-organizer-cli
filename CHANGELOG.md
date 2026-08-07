@@ -26,5 +26,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Jest unit tests using `mock-fs` (49 tests) and a GitHub Actions CI
   workflow (type-check + lint + format + tests on Node 18/20/22).
 
-[Unreleased]: https://github.com/YOUR_NAME/file-organizer-cli/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/YOUR_NAME/file-organizer-cli/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Pastalikek65/file-organizer-cli/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Pastalikek65/file-organizer-cli/releases/tag/v1.0.0
