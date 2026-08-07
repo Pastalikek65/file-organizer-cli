@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" font-family="Menlo, Consolas, monospace" font-size="14">
+  <defs>
+    <linearGradient id="window" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#243043"/>
+      <stop offset="100%" stop-color="#141a26"/>
+    </linearGradient>
+    <style>
+      .warn{fill:#ffd54a} .ok{fill:#5fcb6f} .accent{fill:#7dd3fc}
+      .dim{fill:#5b6b82} .white{fill:#e6edf3}
+    </style>
+  </defs>
+
+  <rect width="820" height="400" rx="10" fill="#0d1117"/>
+  <rect x="12" y="12" width="796" height="376" rx="8" fill="url(#window)"/>
+
+  <!-- window chrome -->
+  <circle cx="34" cy="34" r="6" fill="#ff5f57"/>
+  <circle cx="54" cy="34" r="6" fill="#febc2e"/>
+  <circle cx="74" cy="34" r="6" fill="#28c840"/>
+  <text x="410" y="39" text-anchor="middle" fill="#8b98a9" font-size="13">file-organizer-cli — demo</text>
+
+  <!-- prompt -->
+  <text x="34" y="84" fill="#4adeb0">$</text>
+  <text x="52" y="84" fill="#e6edf3">file-organizer</text>
+  <text x="192" y="84" fill="#7dd3fc">examples/demo</text>
+  <text x="192" y="84" fill="#e6edf3"/>
+  <text x="308" y="84" fill="#e6edf3">--by-type</text>
+  <text x="404" y="84" fill="#e6edf3">--dry-run</text>
+
+  <text x="52" y="110" fill="#ffd54a">⚠  DRY RUN — no files will be modified.</text>
+
+  <!-- table header -->
+  <text x="52" y="144" fill="#7dd3fc" font-weight="bold">Category</text>
+  <text x="300" y="144" fill="#7dd3fc" font-weight="bold">Files</text>
+  <text x="392" y="144" fill="#7dd3fc" font-weight="bold">Total size</text>
+  <text x="560" y="144" fill="#7dd3fc" font-weight="bold">Processed</text>
+  <line x1="48" y1="154" x2="624" y2="154" stroke="#5b6b82" stroke-width="1"/>
+
+  <text x="52" y="174" fill="#e6edf3">Archives</text><text x="300" y="174" fill="#ffd54a">1</text><text x="392" y="174" fill="#ffd54a">11 B</text><text x="560" y="174" fill="#4ade6f">1</text>
+  <text x="52" y="194" fill="#e6edf3">Audio</text><text x="300" y="194" fill="#ffd54a">1</text><text x="392" y="194" fill="#ffd54a">10 B</text><text x="560" y="194" fill="#4ade6f">1</text>
+  <text x="52" y="214" fill="#e6edf3">Code</text><text x="300" y="214" fill="#ffd54a">1</text><text x="392" y="214" fill="#ffd54a">11 B</text><text x="560" y="214" fill="#4ade6f">1</text>
+  <text x="52" y="234" fill="#e6edf3">Documents</text><text x="300" y="234" fill="#ffd54a">1</text><text x="392" y="234" fill="#ffd54a">12 B</text><text x="560" y="234" fill="#4ade6f">1</text>
+  <text x="52" y="254" fill="#e6edf3">Images</text><text x="300" y="254" fill="#ffd54a">1</text><text x="392" y="254" fill="#ffd54a">11 B</text><text x="560" y="254" fill="#4ade6f">1</text>
+  <text x="52" y="274" fill="#e6edf3">Executables</text><text x="300" y="274" fill="#ffd54a">1</text><text x="392" y="274" fill="#ffd54a">1 MB</text><text x="560" y="274" fill="#4ade6f">1</text>
+  <text x="52" y="294" fill="#e6edf3">Videos</text><text x="300" y="294" fill="#ffd54a">1</text><text x="392" y="294" fill="#ffd54a">11 B</text><text x="560" y="294" fill="#4ade6f">1</text>
+
+  <line x1="48" y1="304" x2="624" y2="304" stroke="#5b6b82" stroke-width="1"/>
+  <text x="52" y="322" fill="#ffffff" font-weight="bold">TOTAL</text>
+  <text x="300" y="322" fill="#ffd54a" font-weight="bold">7</text>
+  <text x="392" y="322" fill="#ffd54a" font-weight="bold">1,01 MB</text>
+  <text x="560" y="322" fill="#ffd54a" font-weight="bold">7</text>
+
+  <text x="52" y="352" fill="#4ade6f">✔  7 file(s) processed — 7 scanned.</text>
+
+  <!-- blinking cursor -->
+  <rect x="464" y="70" width="9" height="16" fill="#7dd3fc">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+</svg>

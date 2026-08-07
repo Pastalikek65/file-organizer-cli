@@ -1,0 +1,24 @@
+{
+  "mode": "move",
+  "conflict": "rename",
+  "outputDir": "",
+  "recursive": true,
+  "maxDepth": 0,
+  "includeHidden": false,
+  "byType": true,
+  "byDate": false,
+  "bySize": false,
+  "dateFormat": "YYYY-MM",
+  "exclude": ["**/.git/**", "node_modules/**", "*.tmp"],
+  "concurrency": 8,
+  "sizeThresholds": {
+    "smallMaxBytes": 1048576,
+    "mediumMaxBytes": 104857600,
+    "largeMaxBytes": 1073741824
+  },
+  "extensionMap": {
+    "psd": "Design",
+    "fig": "Design",
+    "sketch": "Design"
+  }
+}
