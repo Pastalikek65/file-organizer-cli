@@ -288,10 +288,7 @@ export function resolveOptions(
 }
 
 /** Resolve the category folder name for a given extension. */
-export function categoryForExt(
-  ext: string,
-  extensionMap: Record<string, string>,
-): string {
+export function categoryForExt(ext: string, extensionMap: Record<string, string>): string {
   const normalized = ext.toLowerCase();
   if (normalized === '') return OTHER_CATEGORY;
   return extensionMap[normalized] ?? OTHER_CATEGORY;

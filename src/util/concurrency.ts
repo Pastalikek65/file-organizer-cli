@@ -14,8 +14,9 @@ export async function mapLimit<T, R>(
   concurrency: number,
   mapper: (item: T) => Promise<R>,
 ): Promise<Array<{ ok: true; value: R } | { ok: false; error: unknown }>> {
-  const results: Array<{ ok: true; value: R } | { ok: false; error: unknown }> =
-    new Array(items.length);
+  const results: Array<{ ok: true; value: R } | { ok: false; error: unknown }> = new Array(
+    items.length,
+  );
   let nextIndex = 0;
 
   async function worker(): Promise<void> {
@@ -33,9 +34,7 @@ export async function mapLimit<T, R>(
   }
 
   const workers = Math.min(Math.max(concurrency, 1), items.length);
-  await Promise.all(
-    Array.from({ length: workers }, () => worker()),
-  );
+  await Promise.all(Array.from({ length: workers }, () => worker()));
   return results;
 }
 

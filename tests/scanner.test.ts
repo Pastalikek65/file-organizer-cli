@@ -34,14 +34,8 @@ describe('scanDirectory', () => {
     const skipped = await scanDirectory('/work', makeOptions());
     expect(skipped.entries.map((e) => e.name)).toEqual(['visible.txt']);
 
-    const included = await scanDirectory(
-      '/work',
-      makeOptions({ includeHidden: true }),
-    );
-    expect(included.entries.map((e) => e.name).sort()).toEqual([
-      '.hidden',
-      'visible.txt',
-    ]);
+    const included = await scanDirectory('/work', makeOptions({ includeHidden: true }));
+    expect(included.entries.map((e) => e.name).sort()).toEqual(['.hidden', 'visible.txt']);
   });
 
   it('only scans the root when recursive is false', async () => {
@@ -70,10 +64,7 @@ describe('scanDirectory', () => {
     const deep = await scanDirectory('/work', makeOptions({ recursive: true }));
     expect(deep.entries).toHaveLength(3);
 
-    const shallow = await scanDirectory(
-      '/work',
-      makeOptions({ recursive: true, maxDepth: 1 }),
-    );
+    const shallow = await scanDirectory('/work', makeOptions({ recursive: true, maxDepth: 1 }));
     expect(shallow.entries.map((e) => e.name).sort()).toEqual(['a.txt', 'b.txt']);
   });
 
@@ -81,8 +72,8 @@ describe('scanDirectory', () => {
     mock({
       '/work': {
         'keep.txt': 'x',
-        '.git': { 'HEAD': 'ref' },
-        node_modules: { 'pkg': { 'index.js': 'y' } },
+        '.git': { HEAD: 'ref' },
+        node_modules: { pkg: { 'index.js': 'y' } },
       },
     });
 
@@ -111,10 +102,7 @@ describe('scanDirectory', () => {
 
   it('builds relative paths with POSIX separators', async () => {
     mock({ '/work': { sub: { 'b.txt': 'y' } } });
-    const { entries } = await scanDirectory(
-      '/work',
-      makeOptions({ recursive: true }),
-    );
+    const { entries } = await scanDirectory('/work', makeOptions({ recursive: true }));
     expect(entries[0]?.relPath).toBe('sub/b.txt');
   });
 });

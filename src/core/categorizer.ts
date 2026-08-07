@@ -1,10 +1,6 @@
 import { categoryForExt } from './config.js';
 import { TIER_LABELS, tierForSize } from '../util/sizes.js';
-import type {
-  DateFormat,
-  FileEntry,
-  OrganizeOptions,
-} from '../types.js';
+import type { DateFormat, FileEntry, OrganizeOptions } from '../types.js';
 
 /**
  * Categorization helpers.
@@ -18,10 +14,7 @@ export interface CategorizedFile {
   categoryPath: string;
 }
 
-const MONTHS = [
-  '01', '02', '03', '04', '05', '06',
-  '07', '08', '09', '10', '11', '12',
-];
+const MONTHS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
 
 /** Format milliseconds since epoch into a digestible bucket name. */
 export function formatDateBucket(ms: number, format: DateFormat): string {
@@ -46,10 +39,7 @@ export function formatDateBucket(ms: number, format: DateFormat): string {
  * The active dimensions are read from `options`; when no dimension flag is
  * set the caller should have already defaulted `byType` to true.
  */
-export function categorizeFile(
-  entry: FileEntry,
-  options: OrganizeOptions,
-): CategorizedFile {
+export function categorizeFile(entry: FileEntry, options: OrganizeOptions): CategorizedFile {
   const parts: string[] = [];
 
   if (options.byType) {
@@ -58,7 +48,8 @@ export function categorizeFile(
 
   if (options.byDate) {
     // Fall back to mtime when birthtime is not available (0 on some FS).
-    const ts = entry.birthtimeMs > 0 ? entry.birthtimeMs : entry.mtimeMs > 0 ? entry.mtimeMs : entry.ctimeMs;
+    const ts =
+      entry.birthtimeMs > 0 ? entry.birthtimeMs : entry.mtimeMs > 0 ? entry.mtimeMs : entry.ctimeMs;
     parts.push(formatDateBucket(ts, options.dateFormat));
   }
 

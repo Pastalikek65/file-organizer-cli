@@ -1,8 +1,4 @@
-import {
-  OTHER_CATEGORY,
-  categoryForExt,
-  resolveOptions,
-} from '../src/core/config.js';
+import { OTHER_CATEGORY, categoryForExt, resolveOptions } from '../src/core/config.js';
 import { makeOptions } from './helpers.js';
 
 describe('resolveOptions', () => {
@@ -53,9 +49,7 @@ describe('resolveOptions', () => {
   });
 
   it('throws when concurrency is below one', () => {
-    expect(() => resolveOptions({ dir: '/tmp', concurrency: 0 })).toThrow(
-      /concurrency/,
-    );
+    expect(() => resolveOptions({ dir: '/tmp', concurrency: 0 })).toThrow(/concurrency/);
   });
 });
 

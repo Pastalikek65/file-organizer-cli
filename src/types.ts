@@ -107,13 +107,7 @@ export interface OrganizeOptions {
 }
 
 /** Every action that can be applied to a single file. */
-export type ActionResult =
-  | 'moved'
-  | 'copied'
-  | 'skipped-hidden'
-  | 'conflict'
-  | 'error'
-  | 'skipped';
+export type ActionResult = 'moved' | 'copied' | 'skipped-hidden' | 'conflict' | 'error' | 'skipped';
 
 /** Outcome of one file while organizing. */
 export interface FileOperation {

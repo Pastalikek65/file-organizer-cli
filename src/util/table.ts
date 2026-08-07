@@ -14,18 +14,9 @@ function pad(value: string, width: number): string {
  */
 export function renderSummaryTable(result: OrganizeResult): string {
   const rows = result.summary;
-  const fileWidth = Math.max(
-    5,
-    ...rows.map((row) => String(row.files).length),
-  );
-  const sizeWidth = Math.max(
-    10,
-    ...rows.map((row) => formatBytes(row.size).length),
-  );
-  const processedWidth = Math.max(
-    9,
-    ...rows.map((row) => String(row.processed).length),
-  );
+  const fileWidth = Math.max(5, ...rows.map((row) => String(row.files).length));
+  const sizeWidth = Math.max(10, ...rows.map((row) => formatBytes(row.size).length));
+  const processedWidth = Math.max(9, ...rows.map((row) => String(row.processed).length));
 
   const headText = ` ${pad('Category', 0)}  ${pad('Files', fileWidth)}  ${pad(
     'Total size',

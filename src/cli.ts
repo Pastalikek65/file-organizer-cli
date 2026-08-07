@@ -4,14 +4,7 @@ import { Command } from 'commander';
 import { loadConfigFile, resolveOptions, stdinConfirm } from './core/config.js';
 import { runOrganize } from './commands/organize.js';
 import { renderSummaryTable } from './util/table.js';
-import {
-  error as logError,
-  icons,
-  info,
-  setLogLevel,
-  success,
-  warn,
-} from './util/logger.js';
+import { error as logError, icons, info, setLogLevel, success, warn } from './util/logger.js';
 import type { FileOperation, OrganizeResult } from './types.js';
 
 const program = new Command();
@@ -25,20 +18,12 @@ program
   .version('1.0.0', '-v, --version', 'output the current version')
   .argument('<directory>', 'directory to analyze and organize')
   .option('-m, --mode <mode>', 'operation mode: move or copy', 'move')
-  .option(
-    '-c, --conflict <strategy>',
-    'conflict handling: keep, rename or overwrite',
-    'rename',
-  )
+  .option('-c, --conflict <strategy>', 'conflict handling: keep, rename or overwrite', 'rename')
   .option('-o, --output <dir>', 'root folder where categorized folders are created')
   .option('-t, --by-type', 'categorize by file type (default)')
   .option('-d, --by-date', 'categorize by modification date')
   .option('-s, --by-size', 'categorize by size tier')
-  .option(
-    '--date-format <format>',
-    'date bucket format: YYYY-MM, YYYY-MM-DD or YYYY',
-    'YYYY-MM',
-  )
+  .option('--date-format <format>', 'date bucket format: YYYY-MM, YYYY-MM-DD or YYYY', 'YYYY-MM')
   .option('-r, --recursive', 'recurse into sub-directories')
   .option('--max-depth <n>', 'maximum recursion depth (with --recursive)', parsePositiveInt)
   .option('--include-hidden', 'process dot-files as well')
@@ -132,16 +117,14 @@ function printOperation(op: FileOperation): void {
     op.action === 'moved'
       ? icons.move
       : op.action === 'copied'
-      ? icons.copy
-      : op.action === 'conflict'
-      ? icons.skip
-      : op.action === 'error'
-      ? icons.error
-      : icons.skip;
+        ? icons.copy
+        : op.action === 'conflict'
+          ? icons.skip
+          : op.action === 'error'
+            ? icons.error
+            : icons.skip;
   const detail =
-    op.action === 'conflict' || op.action === 'error'
-      ? op.message ?? ''
-      : `→ ${op.dst}`;
+    op.action === 'conflict' || op.action === 'error' ? (op.message ?? '') : `→ ${op.dst}`;
   info(`  ${icon} ${op.name} ${detail}`);
 }
 

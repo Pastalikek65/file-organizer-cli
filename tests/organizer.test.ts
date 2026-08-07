@@ -45,7 +45,9 @@ describe('organize (move)', () => {
     const { entries } = await scanDirectory('/work', options);
     const result = await organize(entries, [], options);
     expect(result.actions.moved).toBe(3);
-    expect(await listTree('/work')).toEqual(['Images/a.jpg', 'Other/c.log', 'Documents/b.txt'].sort());
+    expect(await listTree('/work')).toEqual(
+      ['Images/a.jpg', 'Other/c.log', 'Documents/b.txt'].sort(),
+    );
 
     const moved = await stat('/work/Images/a.jpg');
     expect(moved.isFile()).toBe(true);

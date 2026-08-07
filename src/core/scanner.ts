@@ -12,10 +12,7 @@ const IGNORED_DIRS = new Set(['.git', 'node_modules']);
  * Uses `fs/promises` with an iterative breadth-first queue so that very deep
  * or very wide trees do not exhaust the call stack.
  */
-export async function scanDirectory(
-  dir: string,
-  options: OrganizeOptions,
-): Promise<ScanResult> {
+export async function scanDirectory(dir: string, options: OrganizeOptions): Promise<ScanResult> {
   const root = path.resolve(dir);
   const entries: FileEntry[] = [];
   const errors: ScanError[] = [];
@@ -30,7 +27,7 @@ export async function scanDirectory(
     }
 
     for (const dirent of dirents) {
-      const fullPath = path.join(currentPath, dirent.name); 
+      const fullPath = path.join(currentPath, dirent.name);
       const relPath = path.relative(root, fullPath).split(path.sep).join('/');
 
       if (dirent.isDirectory()) {

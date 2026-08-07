@@ -8,15 +8,12 @@ import type { OrganizeOptions, OrganizeResult } from '../types.js';
  * High-level entry point used by both the CLI action and the public API.
  */
 export async function runOrganize(options: OrganizeOptions): Promise<OrganizeResult> {
-  const excludeMatcher =
-    options.exclude.length > 0 ? createMatcher(options.exclude) : null;
+  const excludeMatcher = options.exclude.length > 0 ? createMatcher(options.exclude) : null;
 
   const { entries, errors } = await scanDirectory(options.dir, options);
 
   const filtered =
-    excludeMatcher === null
-      ? entries
-      : entries.filter((entry) => !excludeMatcher(entry.relPath));
+    excludeMatcher === null ? entries : entries.filter((entry) => !excludeMatcher(entry.relPath));
 
   const result = await organize(filtered, errors, options);
 
