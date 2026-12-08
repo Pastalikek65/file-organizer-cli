@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Pastalikek65/file-organizer-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Pastalikek65/file-organizer-cli/actions/workflows/ci.yml)
 [![Release](https://github.com/Pastalikek65/file-organizer-cli/actions/workflows/release.yml/badge.svg)](https://github.com/Pastalikek65/file-organizer-cli/actions/workflows/release.yml)
-[![npm](https://img.shields.io/npm/v/file-organizer-cli)](https://www.npmjs.com/package/file-organizer-cli)
+[![Version](https://img.shields.io/github/v/release/Pastalikek65/file-organizer-cli?label=version)](https://github.com/Pastalikek65/file-organizer-cli/releases)
 [![Node](https://img.shields.io/badge/node-%3E%3D18.17-blue)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/types-TypeScript-3178c6)](#)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -42,14 +42,17 @@ tested with Jest.
 Requirements: **Node.js ≥ 18.17**.
 
 ```bash
-# global install (recommended)
-npm install -g file-organizer-cli
+# clone and build from source
+git clone https://github.com/Pastalikek65/file-organizer-cli.git
+cd file-organizer-cli
+npm ci
+npm run build
 
-# or run without installing
-npx file-organizer-cli --help
+# link globally to expose the `file-organizer` CLI
+npm link
 
-# or install locally and run via npm scripts
-npm install --save-dev file-organizer-cli
+# or run directly from the built bundle
+node dist/cli.js --help
 ```
 
 ---
@@ -257,7 +260,8 @@ Patterns _without_ a leading `/` match at any depth (gitignore-style).
 
 ## 🧑💻 Programmatic API
 
-The core is exposed as a small typed API:
+After building from source (or linking locally via `npm link`), the core is exposed as a small typed
+API:
 
 ```ts
 import { scanDirectory, categorizeFile, organize, resolveOptions } from 'file-organizer-cli';
