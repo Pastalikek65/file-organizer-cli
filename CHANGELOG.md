@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2](https://github.com/Pastalikek65/file-organizer-cli/compare/file-organizer-cli-v1.1.1...file-organizer-cli-v1.1.2) (2026-12-08)
+
+
+### Documentation
+
+* fix broken badges and install links ([90c9eca](https://github.com/Pastalikek65/file-organizer-cli/commit/90c9eca9b845110e678b3972154d968cc1998ac9))
+
 ## [1.1.1](https://github.com/Pastalikek65/file-organizer-cli/compare/file-organizer-cli-v1.1.0...file-organizer-cli-v1.1.1) (2026-08-07)
 
 
